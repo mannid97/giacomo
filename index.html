@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Giacomo compie 1 anno</title>
+<link rel="artifact-thumbnail" href="anteprima.png">
+<meta name="description" content="Sei invitato nella giungla! Apri e scopri dove ti portano gli animali…">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://mannid97.github.io/giacomo/">
+<meta property="og:title" content="Giacomo compie 1 anno">
+<meta property="og:description" content="Sei invitato nella giungla! Apri e scopri dove ti portano gli animali…">
+<meta property="og:image" content="https://mannid97.github.io/giacomo/anteprima.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: tenero e giocoso, un invito di festa per un bimbo di un anno
+   IDEA: un biglietto-giungla che si apre scostando le foglie
+   PICTURE: un grande "1" tra le foglie, con scimmietta che dondola, leoncino e tucano
+   COLOUR and TYPE: verde giungla profondo, verde foglia, giallo sole; Baloo 2 + Nunito
+   LAYOUT: una colonna centrata, il biglietto in alto, poi countdown, luogo, calendario, risposta */
+:root{color-scheme:dark;--bg:#0d3527;--bg2:#124a36;--leaf:#3fa35b;--leaf2:#2c7d45;--sun:#ffd23f;--ink:#f4fbef;--soft:#bfe3c4;--card:#155540;--line:#2a6e52}
+*{box-sizing:border-box;min-width:0}
+
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.big{font-family:"Baloo 2",Nunito,system-ui,sans-serif;line-height:1.05;text-wrap:balance;margin:0}
+h1{font-size:clamp(36px,8vw,52px);font-weight:800}
+h2{font-size:32px;font-weight:800;margin-bottom:12px}
+p{margin:0 0 12px}
+.wrap{max-width:560px;margin:0 auto;padding:0 18px}
+.band{padding:clamp(28px,5vw,56px) 0}
+.band+.band{border-top:1px solid var(--line)}
+/* intro: il sentiero nella giungla */
+.walk{position:relative;height:720vh;background:#0a2a1e}
+.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#0a2a1e}
+.scene{position:relative;height:100%;max-width:560px;margin:0 auto;overflow:hidden}
+.scene>svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.mist{position:absolute;inset:0;background:radial-gradient(circle at 50% var(--vy,42%),#f8fcf7 0,#eef6ee 45%,#eef6ee 100%);opacity:0;pointer-events:none;z-index:6;display:grid;place-items:center}
+.mist p{font:800 clamp(28px,8vw,40px)/1.05 "Baloo 2",sans-serif;color:#124a36;text-align:center;opacity:0;transition:opacity .6s;margin:0 20px}
+.mist.end p{opacity:1}
+.ani{position:absolute;z-index:4;width:clamp(96px,28vw,150px);opacity:0;will-change:transform,opacity}
+.ani svg{display:block;width:100%;height:auto;overflow:visible}
+.a-tucano{top:13%;right:6%;width:clamp(84px,24vw,128px)}
+.a-scimmia{top:0;left:5%}
+.a-leone{bottom:5%;right:3%}
+.a-elefante{bottom:5%;left:2%;width:clamp(110px,32vw,170px)}
+.bub{position:absolute;left:50%;bottom:100%;transform:translate(var(--tx,-50%),6px) scale(.8);background:#fff;color:#124a36;font:800 15px/1.25 Nunito,sans-serif;padding:9px 12px;border-radius:16px;width:max-content;max-width:min(200px,52vw);text-align:center;opacity:0;transition:opacity .3s,transform .3s;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.bub::after{content:"";position:absolute;left:50%;top:100%;border:8px solid transparent;border-top-color:#fff;transform:translateX(-50%)}
+.a-scimmia .bub{bottom:auto;top:92%;transform:translate(-20%,-6px) scale(.8)}
+.a-scimmia .bub::after{top:auto;bottom:100%;border-top-color:transparent;border-bottom-color:#fff;left:30%}
+.a-tucano .bub{left:20%}
+.a-elefante .bub{left:8%;--tx:0%}
+.a-elefante .bub::after{left:30%}
+.a-leone .bub{left:auto;right:4%;--tx:0%}
+.a-leone .bub::after{left:70%}
+.ani.say .bub{opacity:1;transform:translate(var(--tx,-50%),0) scale(1)}
+.a-scimmia.say .bub{transform:translate(-20%,0) scale(1)}
+.walkui{position:absolute;z-index:7;left:0;right:0;bottom:max(18px,3vh);display:grid;justify-items:center;gap:10px;transition:opacity .4s}
+.walkui p{margin:0;font:800 22px "Baloo 2",sans-serif;color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.5);text-align:center}
+.chev{width:28px;height:28px;animation:chev 1.4s ease-in-out infinite}
+@keyframes chev{0%,100%{transform:translateY(0)}50%{transform:translateY(7px)}}
+.skip{position:absolute;z-index:7;top:12px;right:12px;min-height:44px;padding:8px 16px;border-radius:999px;border:2px solid rgba(255,255,255,.5);background:rgba(10,42,30,.55);color:#fff;font:800 15px Nunito,sans-serif;cursor:pointer}
+.skip:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.legs .l1{animation:step .5s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:top}
+.legs .l2{animation:step .5s ease-in-out infinite alternate-reverse;transform-box:fill-box;transform-origin:top}
+@keyframes step{from{transform:rotate(-14deg)}to{transform:rotate(14deg)}}
+.walkbob{animation:bob .5s ease-in-out infinite alternate}
+.flapw{transform-box:fill-box;transform-origin:bottom;animation:flapw .28s ease-in-out infinite alternate}
+@keyframes flapw{to{transform:scaleY(-.6)}}
+.vine{transform-origin:50% 0;animation:swing 2.6s ease-in-out infinite}
+.trunkup{transform-box:fill-box;transform-origin:bottom left;animation:trunk 1.6s ease-in-out infinite alternate}
+@keyframes trunk{to{transform:rotate(-12deg)}}
+.ff{animation:ff 4s ease-in-out infinite}
+.ff:nth-child(2n){animation-duration:5.5s;animation-delay:-2s}
+.ff:nth-child(3n){animation-duration:6.5s;animation-delay:-3s}
+@keyframes ff{0%,100%{opacity:.2;transform:translate(0,0)}50%{opacity:1;transform:translate(10px,-14px)}}
+.cl{animation:drift 40s ease-in-out infinite alternate}
+.cl.c2{animation-duration:55s;animation-delay:-20s}.cl.c3{animation-duration:48s;animation-delay:-10s}.cl.c4{animation-duration:62s;animation-delay:-30s}
+@keyframes drift{from{translate:-30px 0}to{translate:30px 0}}
+.birds{animation:birds 26s linear infinite}
+@keyframes birds{from{transform:translate(-220px,30px)}to{transform:translate(320px,-20px)}}
+.bird{animation:wingb .6s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:center}
+.bird.b2{animation-delay:-.2s}.bird.b3{animation-delay:-.4s}
+@keyframes wingb{to{transform:scaleY(.4)}}
+.rays{animation:rays 6s ease-in-out infinite alternate}
+@keyframes rays{from{opacity:.35}to{opacity:.8}}
+.fogout{height:42vh;background:linear-gradient(#eef6ee,var(--bg))}
+/* hero */
+.hero{text-align:center;padding-top:28px}
+.kick{font-weight:800;color:var(--sun);font-size:17px;margin-bottom:6px}
+.fig{position:relative;width:100%;aspect-ratio:10/9;max-height:62vh;margin:8px auto 18px}
+.fig svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.date{font:800 24px "Baloo 2",sans-serif;margin-top:6px}
+.sub{color:var(--soft)}
+.swing{transform-origin:118px 0;animation:swing 3.2s ease-in-out infinite}
+@keyframes swing{0%,100%{transform:rotate(-9deg)}50%{transform:rotate(9deg)}}
+.sway{animation:sway 5s ease-in-out infinite;transform-box:fill-box}
+.sway.o{transform-origin:left center}.sway.r{transform-origin:right center}
+@keyframes sway{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+.peek{animation:peek 4.5s ease-in-out infinite}
+@keyframes peek{0%,100%{transform:translateY(14px)}35%,70%{transform:translateY(0)}}
+.bob{animation:bob 2.6s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.fly{animation:fly 9s ease-in-out infinite}
+.fly.b{animation-duration:11s;animation-delay:-4s}
+@keyframes fly{0%{transform:translate(0,0)}25%{transform:translate(30px,-24px)}50%{transform:translate(60px,4px)}75%{transform:translate(22px,26px)}100%{transform:translate(0,0)}}
+.wing{transform-box:fill-box;transform-origin:center;animation:flap .35s ease-in-out infinite alternate}
+@keyframes flap{to{transform:scaleX(.35)}}
+.pop{animation:pop .9s cubic-bezier(.3,1.6,.5,1) both .2s;transform-box:fill-box;transform-origin:center}
+@keyframes pop{from{transform:scale(0)}to{transform:scale(1)}}
+/* countdown */
+.cd{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:8px}
+.cd div{background:var(--card);border-radius:18px;padding:12px 4px 10px;text-align:center}
+.cd b{display:block;font:800 clamp(28px,8vw,40px)/1 "Baloo 2",sans-serif;color:var(--sun);font-variant-numeric:tabular-nums}
+.cd span{font-size:13px;color:var(--soft)}
+/* info cards */
+.info{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;align-items:start;margin-bottom:18px}
+.ico{width:44px;height:44px;border-radius:14px;background:var(--leaf2);display:grid;place-items:center}
+.ico svg{width:24px;height:24px}
+.info strong{display:block;font-size:18px}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:10px 18px;border-radius:999px;font:800 16px Nunito,sans-serif;text-decoration:none;border:2px solid var(--leaf);color:var(--ink);background:transparent;cursor:pointer}
+.btn.main{background:var(--sun);border-color:var(--sun);color:#24320f}
+.btn:focus-visible,input:focus-visible,textarea:focus-visible,.step button:focus-visible,.seg label:focus-within{outline:3px solid var(--sun);outline-offset:2px}
+.pending{display:inline-block;background:var(--card);border:1px dashed var(--leaf);border-radius:12px;padding:6px 12px;color:var(--soft);font-size:15px}
+/* form */
+form{display:grid;gap:16px}
+label.f{display:grid;gap:6px;font-weight:800}
+input[type=text],textarea{width:100%;font:16px Nunito,sans-serif;color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:14px;padding:12px 14px;min-height:48px}
+textarea{min-height:84px;resize:vertical}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.seg label{position:relative;display:flex;align-items:center;justify-content:center;min-height:52px;border-radius:14px;border:2px solid var(--line);background:var(--card);font-weight:800;cursor:pointer;text-align:center;padding:6px}
+.seg input{position:absolute;opacity:0;pointer-events:none}
+.seg label:has(input:checked){border-color:var(--sun);background:#1d6a4f;color:var(--sun)}
+.counts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.step{display:grid;gap:6px;font-weight:800}
+.step div{display:grid;grid-template-columns:46px minmax(0,1fr) 46px;align-items:center;background:var(--card);border-radius:14px;border:2px solid var(--line)}
+.step button{height:46px;border:0;background:transparent;color:var(--sun);font:800 24px "Baloo 2",sans-serif;cursor:pointer;border-radius:12px}
+.step output{text-align:center;font:800 22px "Baloo 2",sans-serif}
+.hide{display:none!important}
+.done{background:var(--card);border-radius:20px;padding:18px;border:2px solid var(--sun)}
+.err{color:#ffb4a8;font-weight:800;font-size:15px;min-height:1em;margin:0}
+.photos{background:var(--bg2);border-radius:24px;padding:22px;display:grid;grid-template-columns:64px minmax(0,1fr);gap:16px;align-items:center}
+footer{text-align:center;padding:36px 0 56px;color:var(--soft)}
+footer .big{font-size:28px;color:var(--ink);margin-bottom:4px}
+@media(max-width:420px){.counts{grid-template-columns:1fr}.cd{gap:6px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="leaf" viewBox="0 -40 130 80"><path d="M0 0C30-42 95-44 130 0 95 44 30 42 0 0Z" fill="currentColor"/><path d="M4 0H118" stroke="rgba(0,0,0,.22)" stroke-width="3" fill="none"/><path d="M40 0l-10-16M40 0l-10 16M70 0l-10-18M70 0l-10 18M98 0l-8-14M98 0l-8 14" stroke="rgba(0,0,0,.16)" stroke-width="2.5" fill="none"/></symbol>
+    <symbol id="monstera" viewBox="-60 -60 120 120"><path d="M0 55C-48 50-62 0-40-34-22-60 22-60 40-34 62 0 48 50 0 55Z" fill="currentColor"/><path d="M0 52V-50" stroke="rgba(0,0,0,.2)" stroke-width="3"/><path d="M-50-8-14-2M-46 20-12 14M50-8 14-2M46 20 12 14" stroke="var(--bg)" stroke-width="7" stroke-linecap="round"/></symbol>
+  </defs>
+</svg>
+
+<main>
+<section class="walk" id="walk" aria-label="Il sentiero nella giungla">
+ <div class="stage">
+  <div class="scene" id="scene">
+   <svg id="trail" viewBox="0 0 400 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs>
+     <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3f9ad6"/><stop offset=".22" stop-color="#7cc3ea"/><stop offset=".4" stop-color="#d4eef3"/><stop offset=".44" stop-color="#f3f7e6"/></linearGradient>
+     <radialGradient id="sunglow"><stop offset="0" stop-color="#fffbe6"/><stop offset=".25" stop-color="#fff3b8" stop-opacity=".9"/><stop offset="1" stop-color="#fff3b8" stop-opacity="0"/></radialGradient>
+     <linearGradient id="ray" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffbe0" stop-opacity=".55"/><stop offset="1" stop-color="#fffbe0" stop-opacity="0"/></linearGradient>
+     <g id="cloud"><ellipse cx="0" cy="0" rx="38" ry="14"/><circle cx="-14" cy="-8" r="14"/><circle cx="6" cy="-14" r="18"/><circle cx="24" cy="-6" r="12"/></g>
+     <linearGradient id="ground" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#245c3f"/><stop offset=".12" stop-color="#1d5a3c"/><stop offset="1" stop-color="#0b3022"/></linearGradient>
+     <linearGradient id="path" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a98a5c"/><stop offset=".15" stop-color="#c4a06a"/><stop offset="1" stop-color="#9c7444"/></linearGradient>
+     <radialGradient id="haze" cx="200" cy="300" r="170" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#f4faf3" stop-opacity="1"/><stop offset=".35" stop-color="#e6f1e6" stop-opacity=".85"/><stop offset="1" stop-color="#e6f1e6" stop-opacity="0"/></radialGradient>
+     <symbol id="frond" viewBox="0 -12 160 24"><path d="M0 0C40-12 110-10 160 6 110 4 40 10 0 0Z" fill="currentColor"/><path d="M10 0C60-2 110 0 156 5" stroke="rgba(0,0,0,.25)" stroke-width="2" fill="none"/></symbol>
+     <g id="hibiscus"><g fill="currentColor"><circle cx="0" cy="-6" r="6"/><circle cx="6" cy="-2" r="6"/><circle cx="4" cy="5" r="6"/><circle cx="-4" cy="5" r="6"/><circle cx="-6" cy="-2" r="6"/></g><circle r="2.5" fill="#ffe066"/></g>
+     <g id="tPalm">
+      <path d="M-8 0C-6-90 4-180 22-262L32-260C16-178 8-90 9 0Z" fill="#6b4f2c"/>
+      <path d="M-6-40h15M-4-90h15M1-140h14M7-190h14M15-235h13" stroke="#4e3920" stroke-width="3"/>
+      <use href="#frond" x="27" y="-274" width="150" height="24" color="#2e8b4a" transform="rotate(-160 27 -262)"/>
+      <use href="#frond" x="27" y="-274" width="150" height="24" color="#3fa35b" transform="rotate(-125 27 -262)"/>
+      <use href="#frond" x="27" y="-274" width="140" height="24" color="#2e8b4a" transform="rotate(-80 27 -262)"/>
+      <use href="#frond" x="27" y="-274" width="150" height="24" color="#3fa35b" transform="rotate(-40 27 -262)"/>
+      <use href="#frond" x="27" y="-274" width="150" height="24" color="#2e8b4a" transform="rotate(5 27 -262)"/>
+      <use href="#frond" x="27" y="-274" width="130" height="24" color="#24753d" transform="rotate(150 27 -262)"/>
+      <use href="#frond" x="27" y="-274" width="130" height="24" color="#24753d" transform="rotate(40 27 -262)"/>
+      <circle cx="22" cy="-252" r="7" fill="#7a5a2a"/><circle cx="33" cy="-250" r="7" fill="#694c22"/>
+     </g>
+     <g id="tCanopy">
+      <path d="M-16 0C-10-80-12-150-6-210H6C10-150 12-80 18 0Z" fill="#4a3420"/>
+      <path d="M-4-170L-42-222M4-182L40-232" stroke="#4a3420" stroke-width="9" stroke-linecap="round"/>
+      <circle cx="-52" cy="-240" r="55" fill="#1b6139"/><circle cx="42" cy="-246" r="58" fill="#1b6139"/>
+      <circle cx="0" cy="-232" r="50" fill="#22703f"/><circle cx="0" cy="-286" r="62" fill="#2a7a46"/>
+      <circle cx="-34" cy="-302" r="40" fill="#348a50"/><circle cx="36" cy="-300" r="38" fill="#348a50"/>
+      <circle cx="-20" cy="-320" r="18" fill="#4fb066" opacity=".55"/><circle cx="30" cy="-318" r="14" fill="#4fb066" opacity=".55"/><circle cx="-60" cy="-262" r="14" fill="#4fb066" opacity=".4"/>
+     </g>
+     <g id="tKapok">
+      <path d="M-64 0C-30-8-24-40-20-120L-15-340H15L20-120C24-40 30-8 64 0Z" fill="#6a5640"/>
+      <path d="M-40 0C-22-14-16-40-14-80M40 0C22-14 16-40 14-80M0 0V-90" stroke="#4f3f2e" stroke-width="4" fill="none"/>
+      <path d="M-60-340C-62-280-56-240-60-200M70-345C66-300 72-260 66-230" stroke="#3d6b2a" stroke-width="3" fill="none"/>
+      <ellipse cx="0" cy="-345" rx="135" ry="42" fill="#164f31"/><ellipse cx="-10" cy="-372" rx="112" ry="36" fill="#1f6740"/><ellipse cx="10" cy="-395" rx="72" ry="26" fill="#2b7c4c"/>
+      <ellipse cx="-50" cy="-385" rx="30" ry="10" fill="#4fb066" opacity=".4"/>
+     </g>
+     <g id="tBanana">
+      <path d="M-7 0L-4-92H6L9 0Z" fill="#6f8f3a"/>
+      <use href="#leaf" x="0" y="-117" width="140" height="50" color="#4caf50" transform="rotate(-155 0 -92)"/>
+      <use href="#leaf" x="0" y="-117" width="150" height="50" color="#3c9a45" transform="rotate(-115 0 -92)"/>
+      <use href="#leaf" x="0" y="-117" width="150" height="50" color="#4caf50" transform="rotate(-70 0 -92)"/>
+      <use href="#leaf" x="0" y="-117" width="140" height="50" color="#3c9a45" transform="rotate(-25 0 -92)"/>
+      <path d="M2-90c6 10 6 24 0 34" stroke="#7a3b5a" stroke-width="8" stroke-linecap="round" fill="none"/>
+     </g>
+     <g id="tFern">
+      <use href="#frond" x="0" y="-9" width="95" height="18" color="#2e8b4a" transform="rotate(-170 0 0)"/>
+      <use href="#frond" x="0" y="-9" width="105" height="18" color="#3fa35b" transform="rotate(-145 0 0)"/>
+      <use href="#frond" x="0" y="-9" width="110" height="18" color="#2e8b4a" transform="rotate(-118 0 0)"/>
+      <use href="#frond" x="0" y="-9" width="115" height="18" color="#4caf50" transform="rotate(-90 0 0)"/>
+      <use href="#frond" x="0" y="-9" width="110" height="18" color="#2e8b4a" transform="rotate(-62 0 0)"/>
+      <use href="#frond" x="0" y="-9" width="105" height="18" color="#3fa35b" transform="rotate(-35 0 0)"/>
+      <use href="#frond" x="0" y="-9" width="95" height="18" color="#2e8b4a" transform="rotate(-10 0 0)"/>
+     </g>
+     <g id="tBamboo">
+      <g fill="#8db04a"><rect x="-26" y="-270" width="9" height="270" rx="3"/><rect x="-9" y="-300" width="10" height="300" rx="3"/><rect x="8" y="-255" width="9" height="255" rx="3"/><rect x="24" y="-285" width="8" height="285" rx="3"/></g>
+      <path d="M-27-60h11M-27-130h11M-27-200h11M-10-80h12M-10-160h12M-10-240h12M7-50h11M7-120h11M7-190h11M23-90h10M23-170h10M23-240h10" stroke="#5f7d2c" stroke-width="3"/>
+      <use href="#leaf" x="-60" y="-215" width="44" height="16" color="#5fae4a" transform="rotate(20 -38 -207)"/>
+      <use href="#leaf" x="2" y="-270" width="44" height="16" color="#4f9e3e" transform="rotate(-25 24 -262)"/>
+      <use href="#leaf" x="-50" y="-140" width="40" height="14" color="#4f9e3e" transform="rotate(10 -30 -133)"/>
+      <use href="#leaf" x="30" y="-200" width="44" height="16" color="#5fae4a" transform="rotate(-10 52 -192)"/>
+      <use href="#leaf" x="-30" y="-320" width="40" height="14" color="#5fae4a" transform="rotate(-60 -10 -313)"/>
+     </g>
+     <g id="tBush">
+      <circle cx="-32" cy="-30" r="32" fill="#1a5c37"/><circle cx="34" cy="-26" r="30" fill="#1a5c37"/><circle cx="8" cy="-44" r="40" fill="#22703f"/><circle cx="-6" cy="-18" r="30" fill="#2a7a46"/>
+      <use href="#hibiscus" x="-30" y="-46" color="#ff5a5f"/><use href="#hibiscus" x="14" y="-66" color="#ff8fb1"/><use href="#hibiscus" x="32" y="-30" color="#ff5a5f"/><use href="#hibiscus" x="-6" y="-22" color="#ff9f1c"/><use href="#hibiscus" x="-44" y="-16" color="#ff8fb1"/>
+     </g>
+     <g id="tGrass"><path d="M-14 0Q-16-18-24-28M-7 0Q-8-26-3-40M0 0Q3-24 11-34M7 0Q13-16 22-22M-2 0Q-4-14-12-18" stroke="#3fa35b" stroke-width="3" stroke-linecap="round" fill="none"/></g>
+    </defs>
+    <rect width="400" height="700" fill="url(#sky)"/>
+    <circle cx="300" cy="110" r="110" fill="url(#sunglow)"/>
+    <circle cx="300" cy="110" r="22" fill="#fffbe6"/>
+    <g class="clouds" fill="#ffffff">
+     <use href="#cloud" class="cl c1" x="70" y="150" opacity=".95"/>
+     <use href="#cloud" class="cl c2" x="210" y="80" opacity=".85" transform="scale(.8)"/>
+     <use href="#cloud" class="cl c3" x="330" y="200" opacity=".9"/>
+     <use href="#cloud" class="cl c4" x="150" y="230" opacity=".7" transform="scale(.6)"/>
+     <use href="#cloud" class="cl c1" x="380" y="70" opacity=".8" transform="scale(.7)"/>
+    </g>
+    <g fill="none" stroke="#2b4a5a" stroke-width="2" stroke-linecap="round" class="birds">
+     <path class="bird" d="M150 120q6-6 12 0q6-6 12 0"/><path class="bird b2" d="M176 132q4-4 8 0q4-4 8 0"/><path class="bird b3" d="M132 138q4-4 8 0q4-4 8 0"/>
+    </g>
+    <path d="M0 302V244Q18 224 36 240Q52 212 74 236Q92 210 112 234Q126 220 146 240Q160 228 176 252Q186 246 192 262V302Z" fill="#1d5a3e"/>
+    <path d="M400 302V244Q382 226 366 240Q350 212 328 236Q310 212 292 234Q276 220 256 242Q240 230 224 252Q214 246 208 262V302Z" fill="#1d5a3e"/>
+    <path d="M0 302V268Q24 252 46 266Q70 248 96 264Q120 254 140 272Q160 266 176 284L190 302Z" fill="#164b33"/>
+    <path d="M400 302V270Q376 254 352 268Q330 250 306 266Q282 256 262 274Q242 268 226 286L210 302Z" fill="#164b33"/>
+    <rect y="298" width="400" height="402" fill="url(#ground)"/>
+    <polygon points="195,300 205,300 400,760 0,760" fill="url(#path)"/>
+    <g id="stones"></g>
+    <g id="tufts"></g>
+    <g id="rows"></g>
+    <g class="rays" fill="url(#ray)">
+     <polygon points="290,110 310,110 250,700 170,700"/><polygon points="296,110 306,110 360,700 320,700"/><polygon points="300,110 310,110 80,700 30,700"/>
+    </g>
+    <rect id="hazeR" width="400" height="700" fill="url(#haze)" opacity="0"/>
+    <g id="flies" fill="#ffe88a"><circle class="ff" cx="70" cy="380" r="2.5"/><circle class="ff" cx="320" cy="350" r="2"/><circle class="ff" cx="110" cy="480" r="2"/><circle class="ff" cx="290" cy="460" r="2.5"/><circle class="ff" cx="60" cy="250" r="2"/><circle class="ff" cx="350" cy="230" r="2"/></g>
+    <g fill="none" stroke="#2f5a26" stroke-width="3">
+     <path class="sway o" d="M40 0C46 50 34 90 42 140"/><path class="sway r" d="M128 0C122 40 132 70 126 104"/><path class="sway o" d="M296 0C302 46 290 86 298 128"/><path class="sway r" d="M362 0C356 60 368 110 360 170"/>
+    </g>
+    <g><use href="#leaf" x="32" y="120" width="26" height="14" color="#3fa35b"/><use href="#leaf" x="118" y="90" width="24" height="12" color="#4caf50"/><use href="#leaf" x="290" y="110" width="26" height="14" color="#3fa35b"/><use href="#leaf" x="350" y="150" width="28" height="14" color="#4caf50"/></g>
+    <use href="#leaf" x="-40" y="-30" width="200" height="110" color="#0f3f29" transform="rotate(25 60 25)"/>
+    <use href="#monstera" x="270" y="-60" width="170" height="170" color="#0f3f29"/>
+    <use href="#leaf" x="250" y="40" width="170" height="90" color="#174d33" transform="rotate(-150 335 85)"/>
+   </svg>
+
+   <div class="ani a-tucano" data-join=".04" data-from="1">
+    <span class="bub">Ciao! Seguimi, ti porto alla festa!</span>
+    <svg viewBox="-10 -30 100 90" aria-hidden="true"><g class="bob">
+     <path class="flapw" d="M10 18c10-26 34-34 44-28-6 14-24 26-44 28z" fill="#2a2420"/>
+     <path d="M0 40c-4-26 8-40 22-40 14 0 22 16 18 40-4 18-36 18-40 0z" fill="#16120f"/>
+     <path d="M6 30c2-12 10-18 16-16 6 2 6 14 2 22-6 8-20 6-18-6z" fill="#fff6d6"/>
+     <path d="M24 10c24-8 46-2 50 8-14 8-36 8-50 4z" fill="#ff8a1f"/><path d="M24 10c24-8 46-2 50 8-8-2-30-4-50-4z" fill="#ffd23f"/>
+     <circle cx="20" cy="12" r="5" fill="#7fd1ff"/><circle cx="20" cy="12" r="2.4" fill="#16120f"/>
+    </g></svg>
+   </div>
+
+   <div class="ani a-scimmia" data-join=".22" data-from="-1">
+    <span class="bub">Vengo anch'io! Adoro le feste!</span>
+    <svg viewBox="-60 0 120 190" aria-hidden="true"><g class="vine">
+     <path d="M0 0C-6 40 6 70 0 100" stroke="#6b4a1f" stroke-width="5" fill="none" stroke-linecap="round"/>
+     <use href="#leaf" x="-14" y="40" width="34" height="20" color="#3fa35b"/>
+     <g transform="translate(0 100)">
+      <path d="M16 46c26 6 30 30 14 34-10 2-12-8-4-10" stroke="#7a4b2a" stroke-width="6" fill="none" stroke-linecap="round"/>
+      <ellipse cx="0" cy="44" rx="20" ry="24" fill="#8a5a3c"/><ellipse cx="0" cy="48" rx="12" ry="15" fill="#e8c39e"/>
+      <path d="M-6 26C-10 12-4-2 0 0" stroke="#8a5a3c" stroke-width="8" fill="none" stroke-linecap="round"/>
+      <circle cx="-26" cy="14" r="9" fill="#8a5a3c"/><circle cx="-26" cy="14" r="5" fill="#e8c39e"/>
+      <circle cx="26" cy="14" r="9" fill="#8a5a3c"/><circle cx="26" cy="14" r="5" fill="#e8c39e"/>
+      <circle cx="0" cy="14" r="22" fill="#8a5a3c"/><path d="M-14 16c0-10 28-10 28 0 0 12-28 12-28 0z" fill="#e8c39e"/>
+      <ellipse cx="-8" cy="8" rx="7" ry="8" fill="#e8c39e"/><ellipse cx="8" cy="8" rx="7" ry="8" fill="#e8c39e"/>
+      <circle cx="-7" cy="9" r="3" fill="#1c1208"/><circle cx="7" cy="9" r="3" fill="#1c1208"/>
+      <path d="M-6 20q6 6 12 0" stroke="#1c1208" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+     </g>
+    </g></svg>
+   </div>
+
+   <div class="ani a-leone" data-join=".4" data-from="1">
+    <span class="bub">Grrr... siamo quasi arrivati!</span>
+    <svg viewBox="-70 -60 140 120" aria-hidden="true"><g class="walkbob">
+     <path d="M40 10c20-4 26-20 22-30" stroke="#e0a43a" stroke-width="6" fill="none" stroke-linecap="round"/><circle cx="62" cy="-22" r="6" fill="#d9731f"/>
+     <g class="legs"><rect class="l1" x="-22" y="20" width="12" height="30" rx="6" fill="#e9b04a"/><rect class="l2" x="-6" y="20" width="12" height="30" rx="6" fill="#f4c25b"/><rect class="l2" x="20" y="20" width="12" height="30" rx="6" fill="#e9b04a"/><rect class="l1" x="34" y="20" width="12" height="30" rx="6" fill="#f4c25b"/></g>
+     <ellipse cx="12" cy="12" rx="40" ry="22" fill="#f4c25b"/>
+     <g transform="translate(-30 -12) scale(.8)">
+      <g fill="#d9731f"><circle cx="0" cy="-34" r="14"/><circle cx="22" cy="-26" r="14"/><circle cx="32" cy="-4" r="14"/><circle cx="-22" cy="-26" r="14"/><circle cx="-32" cy="-4" r="14"/><circle cx="26" cy="16" r="12"/><circle cx="-26" cy="16" r="12"/></g>
+      <circle cx="-20" cy="-26" r="8" fill="#f4c25b"/><circle cx="20" cy="-26" r="8" fill="#f4c25b"/>
+      <circle r="30" fill="#f4c25b"/><ellipse cy="12" rx="14" ry="10" fill="#fff1c9"/>
+      <circle cx="-11" cy="-6" r="3.4" fill="#2a1a0c"/><circle cx="11" cy="-6" r="3.4" fill="#2a1a0c"/>
+      <path d="M-5 6h10l-5 6z" fill="#7a3b17"/><path d="M-6 18q6 4 12 0" stroke="#7a3b17" stroke-width="2" fill="none" stroke-linecap="round"/>
+     </g>
+    </g></svg>
+   </div>
+
+   <div class="ani a-elefante" data-join=".58" data-from="-1">
+    <span class="bub">Ancora qualche passo: la festa è lì in fondo!</span>
+    <svg viewBox="-80 -80 170 140" aria-hidden="true"><g class="walkbob">
+     <g class="legs"><rect class="l1" x="-34" y="10" width="18" height="40" rx="8" fill="#8ea4bb"/><rect class="l2" x="-12" y="10" width="18" height="40" rx="8" fill="#a3b8cc"/><rect class="l2" x="18" y="10" width="18" height="40" rx="8" fill="#8ea4bb"/><rect class="l1" x="40" y="10" width="18" height="40" rx="8" fill="#a3b8cc"/></g>
+     <ellipse cx="12" cy="0" rx="52" ry="34" fill="#a3b8cc"/>
+     <path d="M66 -6c12 4 14 14 8 20" stroke="#8ea4bb" stroke-width="4" fill="none" stroke-linecap="round"/>
+     <circle cx="-38" cy="-18" r="30" fill="#b3c6d8"/>
+     <path class="trunkup" d="M-60 -10c-14 10-16 30-6 40 6 6 14 2 10-4-6-8-2-18 8-26z" fill="#b3c6d8"/>
+     <ellipse cx="-14" cy="-18" rx="22" ry="26" fill="#9db2c7"/><ellipse cx="-14" cy="-18" rx="14" ry="18" fill="#f2b8c6"/>
+     <circle cx="-46" cy="-24" r="4" fill="#1d2633"/><circle cx="-45" cy="-25" r="1.3" fill="#fff"/>
+     <circle cx="-54" cy="-12" r="4" fill="#ff9a9a" opacity=".5"/>
+     <path d="M-50 -46l14-30 12 30z" fill="#ffd23f"/><path d="M-46 -54l20 0M-42 -62l12 0" stroke="#ff8a1f" stroke-width="3"/><circle cx="-36" cy="-77" r="5" fill="#ff8a1f"/>
+    </g></svg>
+   </div>
+
+   <div class="mist" id="mist"><p>Eccoci alla festa!</p></div>
+   <div class="walkui" id="walkui">
+    <p>Scorri per camminare</p>
+    <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg>
+    <button class="btn main" type="button" id="walkBtn">Cammina con noi</button>
+   </div>
+   <button class="skip" type="button" id="skipBtn">Salta</button>
+  </div>
+ </div>
+</section>
+<div class="fogout" aria-hidden="true"></div>
+
+<section class="hero wrap" id="hero">
+  <p class="kick">Benvenuti nella giungla!</p>
+  <h1>Giacomo compie 1 anno</h1>
+  <div class="fig">
+    <svg viewBox="0 0 400 360" role="img" aria-label="Un grande numero 1 tra le foglie della giungla, con una scimmietta, un leoncino e un tucano">
+      <defs>
+        <radialGradient id="glow" cx="50%" cy="45%" r="55%"><stop offset="0" stop-color="#2f8a5c"/><stop offset="1" stop-color="#0d3527" stop-opacity="0"/></radialGradient>
+        <linearGradient id="one" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe27a"/><stop offset="1" stop-color="#f2b705"/></linearGradient>
+      </defs>
+      <circle cx="200" cy="170" r="170" fill="url(#glow)"/>
+      <!-- back leaves -->
+      <g class="sway o"><use href="#monstera" x="-30" y="150" width="150" height="150" color="#1f6b40"/></g>
+      <g class="sway r"><use href="#monstera" x="270" y="140" width="150" height="150" color="#1f6b40"/></g>
+      <!-- the big one -->
+      <g class="pop">
+        <path d="M168 96l52-30h30v206h36v34H150v-34h44V118l-26 14z" fill="#b38600" transform="translate(4 8)"/>
+        <path d="M168 96l52-30h30v206h36v34H150v-34h44V118l-26 14z" fill="url(#one)"/>
+        <path d="M222 72h22v196h-22z" fill="#fff" opacity=".25"/>
+      </g>
+      <!-- vine + monkey -->
+      <g class="swing" transform="translate(0 0)">
+        <path d="M118 0C112 30 124 60 118 92" stroke="#6b4a1f" stroke-width="5" fill="none" stroke-linecap="round"/>
+        <use href="#leaf" x="104" y="30" width="34" height="20" color="#3fa35b"/>
+        <g transform="translate(118 92)">
+          <path d="M16 46c26 6 30 30 14 34-10 2-12-8-4-10" stroke="#7a4b2a" stroke-width="6" fill="none" stroke-linecap="round"/>
+          <ellipse cx="0" cy="44" rx="20" ry="24" fill="#8a5a3c"/>
+          <ellipse cx="0" cy="48" rx="12" ry="15" fill="#e8c39e"/>
+          <path d="M-6 26C-10 12-4-2 0 0" stroke="#8a5a3c" stroke-width="8" fill="none" stroke-linecap="round"/>
+          <circle cx="-26" cy="14" r="9" fill="#8a5a3c"/><circle cx="-26" cy="14" r="5" fill="#e8c39e"/>
+          <circle cx="26" cy="14" r="9" fill="#8a5a3c"/><circle cx="26" cy="14" r="5" fill="#e8c39e"/>
+          <circle cx="0" cy="14" r="22" fill="#8a5a3c"/>
+          <path d="M-14 16c0-10 28-10 28 0 0 12-28 12-28 0z" fill="#e8c39e"/>
+          <ellipse cx="-8" cy="8" rx="7" ry="8" fill="#e8c39e"/><ellipse cx="8" cy="8" rx="7" ry="8" fill="#e8c39e"/>
+          <circle cx="-7" cy="9" r="3" fill="#1c1208"/><circle cx="7" cy="9" r="3" fill="#1c1208"/>
+          <circle cx="-6" cy="8" r="1" fill="#fff"/><circle cx="8" cy="8" r="1" fill="#fff"/>
+          <path d="M-6 20q6 6 12 0" stroke="#1c1208" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+        </g>
+      </g>
+      <!-- toucan on branch -->
+      <path d="M268 112c40-6 80 0 132-10" stroke="#6b4a1f" stroke-width="7" fill="none" stroke-linecap="round"/>
+      <g transform="translate(318 70)"><g class="bob">
+        <path d="M0 40c-4-26 8-40 22-40 14 0 22 16 18 40-4 18-36 18-40 0z" fill="#16120f"/>
+        <path d="M6 30c2-12 10-18 16-16 6 2 6 14 2 22-6 8-20 6-18-6z" fill="#fff6d6"/>
+        <path d="M24 10c24-8 46-2 50 8-14 8-36 8-50 4z" fill="#ff8a1f"/>
+        <path d="M24 10c24-8 46-2 50 8-8-2-30-4-50-4z" fill="#ffd23f"/>
+        <path d="M70 16l4 2-4 2z" fill="#16120f"/>
+        <circle cx="20" cy="12" r="5" fill="#7fd1ff"/><circle cx="20" cy="12" r="2.4" fill="#16120f"/>
+        <path d="M8 44l-4 14M18 46l2 12" stroke="#ff8a1f" stroke-width="3" stroke-linecap="round"/>
+      </g></g>
+      <!-- front leaves -->
+      <g class="sway o"><use href="#leaf" x="-10" y="250" width="190" height="110" color="#3fa35b"/></g>
+      <g class="sway r"><use href="#leaf" x="230" y="262" width="190" height="110" color="#2c7d45" transform="rotate(180 325 317)"/></g>
+      <!-- lion cub peeking -->
+      <g class="peek">
+        <g transform="translate(300 300)">
+          <g fill="#d9731f"><circle cx="0" cy="-34" r="14"/><circle cx="22" cy="-26" r="14"/><circle cx="32" cy="-4" r="14"/><circle cx="-22" cy="-26" r="14"/><circle cx="-32" cy="-4" r="14"/><circle cx="26" cy="16" r="12"/><circle cx="-26" cy="16" r="12"/></g>
+          <circle cx="-20" cy="-26" r="8" fill="#f4c25b"/><circle cx="20" cy="-26" r="8" fill="#f4c25b"/>
+          <circle cx="0" cy="0" r="30" fill="#f4c25b"/>
+          <ellipse cx="0" cy="12" rx="14" ry="10" fill="#fff1c9"/>
+          <circle cx="-11" cy="-6" r="3.4" fill="#2a1a0c"/><circle cx="11" cy="-6" r="3.4" fill="#2a1a0c"/>
+          <circle cx="-10" cy="-7" r="1.1" fill="#fff"/><circle cx="12" cy="-7" r="1.1" fill="#fff"/>
+          <path d="M-5 6h10l-5 6z" fill="#7a3b17"/>
+          <path d="M0 12v4M-6 18q6 4 12 0" stroke="#7a3b17" stroke-width="2" fill="none" stroke-linecap="round"/>
+          <circle cx="-20" cy="6" r="4" fill="#ff9a7a" opacity=".55"/><circle cx="20" cy="6" r="4" fill="#ff9a7a" opacity=".55"/>
+        </g>
+      </g>
+      <use href="#leaf" x="262" y="304" width="130" height="56" color="#3fa35b"/>
+      <!-- butterflies -->
+      <g transform="translate(70 70)"><g class="fly"><ellipse class="wing" cx="-6" cy="0" rx="8" ry="10" fill="#ffd23f"/><ellipse class="wing" cx="6" cy="0" rx="8" ry="10" fill="#ff8a1f"/><rect x="-1.2" y="-8" width="2.4" height="16" rx="1.2" fill="#16120f"/></g></g>
+      <g transform="translate(280 30)"><g class="fly b"><ellipse class="wing" cx="-5" cy="0" rx="6" ry="8" fill="#7fd1ff"/><ellipse class="wing" cx="5" cy="0" rx="6" ry="8" fill="#b3e5ff"/><rect x="-1" y="-6" width="2" height="12" rx="1" fill="#16120f"/></g></g>
+    </svg>
+  </div>
+  <p class="date" id="dateLine">Domenica 10 gennaio 2027</p>
+  <p class="sub" id="timeLine">Orario in arrivo</p>
+  <div class="btns" style="justify-content:center"><a class="btn main" href="#rsvp">Conferma la presenza</a></div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <h2 id="cdTitle">Mancano</h2>
+    <div class="cd" id="cd" aria-live="off">
+      <div><b id="cdD">0</b><span>giorni</span></div>
+      <div><b id="cdH">0</b><span>ore</span></div>
+      <div><b id="cdM">0</b><span>minuti</span></div>
+      <div><b id="cdS">0</b><span>secondi</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <h2>Dove e quando</h2>
+    <div class="info">
+      <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#ffd23f" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></div>
+      <div>
+        <strong id="whenTxt">Domenica 10 gennaio 2027</strong>
+        <span class="sub" id="whenSub">L'orario esatto arriva presto</span>
+        <div class="btns">
+          <a class="btn" id="gcal" href="#" target="_blank" rel="noopener">Google Calendar</a>
+          <a class="btn" id="ocal" href="#" target="_blank" rel="noopener">Outlook</a>
+        </div>
+      </div>
+    </div>
+    <div class="info">
+      <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#ffd23f" stroke-width="2.2" stroke-linecap="round"><path d="M12 22s7-6.5 7-12a7 7 0 0 0-14 0c0 5.5 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg></div>
+      <div id="placeBox">
+        <strong>Luogo</strong>
+        <span class="pending">Lo stiamo scegliendo: vi avvisiamo su WhatsApp</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="rsvp">
+  <div class="wrap">
+    <h2>Ci sarai?</h2>
+    <p class="sub">Rispondi entro il 20 dicembre: prepari il messaggio qui e lo invii su WhatsApp con un tocco.</p>
+    <form id="form" novalidate>
+      <label class="f">Nome e cognome (o famiglia)
+        <input type="text" id="name" autocomplete="name" placeholder="Es. Famiglia Rossi">
+      </label>
+      <div class="seg" role="radiogroup" aria-label="Presenza">
+        <label><input type="radio" name="att" value="si" checked> Ci saremo!</label>
+        <label><input type="radio" name="att" value="no"> Purtroppo no</label>
+      </div>
+      <div class="counts" id="counts">
+        <div class="step"><span>Adulti</span><div><button type="button" data-k="ad" data-d="-1" aria-label="Meno adulti">−</button><output id="ad">1</output><button type="button" data-k="ad" data-d="1" aria-label="Più adulti">+</button></div></div>
+        <div class="step"><span>Bambini</span><div><button type="button" data-k="bi" data-d="-1" aria-label="Meno bambini">−</button><output id="bi">0</output><button type="button" data-k="bi" data-d="1" aria-label="Più bambini">+</button></div></div>
+      </div>
+      <label class="f">Allergie o note (facoltativo)
+        <textarea id="note" placeholder="Es. un bimbo allergico alle uova"></textarea>
+      </label>
+      <p class="err" id="err" role="alert"></p>
+      <button class="btn main" type="submit">Prepara la risposta</button>
+    </form>
+    <div class="done hide" id="done">
+      <h2 style="font-size:28px">Quasi fatto!</h2>
+      <p id="doneTxt">Premi il pulsante: si apre WhatsApp con il messaggio pronto, poi tocca Invia.</p>
+      <div class="btns">
+        <a class="btn main" id="waLink" href="#" target="_blank" rel="noopener">Invia su WhatsApp</a>
+        <button class="btn" type="button" id="copyBtn">Copia il messaggio</button>
+        <button class="btn" type="button" id="editBtn">Modifica</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="wrap">
+  <p class="big">Vi aspettiamo nella giungla!</p>
+  <p class="big" style="font-size:22px;color:var(--sun)">Giacomo</p>
+</footer>
+
+<script>
+{
+  /* Dati della festa: aggiornare qui luogo, orario e numero WhatsApp */
+  const CONFIG = {
+    name: "Giacomo",
+    date: [2027, 0, 10],          // anno, mese (0 = gennaio), giorno
+    time: "20:30",
+    endTime: null,                // es. "19:00"
+    place: "Vitale Pizza and Restaurant",
+    address: "Via Piraineto 35, Carini",
+    whatsapp: "393276699393"
+  };
+
+  const $ = id => document.getElementById(id);
+  const pad = n => String(n).padStart(2, "0");
+  const [Y, M, D] = CONFIG.date;
+  const giorni = ["Domenica","Lunedì","Martedì","Mercoledì","Giovedì","Venerdì","Sabato"];
+  const mesi = ["gennaio","febbraio","marzo","aprile","maggio","giugno","luglio","agosto","settembre","ottobre","novembre","dicembre"];
+  const [hh, mm] = CONFIG.time ? CONFIG.time.split(":").map(Number) : [0, 0];
+  const start = new Date(Y, M, D, hh, mm);
+  const dayTxt = giorni[start.getDay()] + " " + D + " " + mesi[M] + " " + Y;
+  $("dateLine").textContent = dayTxt;
+  $("whenTxt").textContent = dayTxt;
+  if (CONFIG.time) {
+    const t = "Dalle ore " + CONFIG.time + (CONFIG.endTime ? " alle " + CONFIG.endTime : "");
+    $("timeLine").textContent = t;
+    $("whenSub").textContent = t;
+  }
+
+  /* calendario */
+  const ymd = Y + pad(M + 1) + pad(D);
+  const next = new Date(Y, M, D + 1);
+  const ymd2 = next.getFullYear() + pad(next.getMonth() + 1) + pad(next.getDate());
+  const title = "Festa di " + CONFIG.name + " – 1 anno";
+  const where = [CONFIG.place, CONFIG.address].filter(Boolean).join(", ");
+  let gDates, oStart, oEnd, allDay = !CONFIG.time;
+  if (allDay) {
+    gDates = ymd + "/" + ymd2;
+    oStart = Y + "-" + pad(M + 1) + "-" + pad(D);
+    oEnd = next.getFullYear() + "-" + pad(next.getMonth() + 1) + "-" + pad(next.getDate());
+  } else {
+    const [eh, em] = (CONFIG.endTime || pad(hh + 3) + ":" + pad(mm)).split(":").map(Number);
+    gDates = ymd + "T" + pad(hh) + pad(mm) + "00/" + ymd + "T" + pad(eh) + pad(em) + "00";
+    oStart = Y + "-" + pad(M + 1) + "-" + pad(D) + "T" + pad(hh) + ":" + pad(mm) + ":00";
+    oEnd = Y + "-" + pad(M + 1) + "-" + pad(D) + "T" + pad(eh) + ":" + pad(em) + ":00";
+  }
+  const g = new URLSearchParams({action: "TEMPLATE", text: title, dates: gDates, ctz: "Europe/Rome", details: "Ti aspettiamo nella giungla!", location: where});
+  $("gcal").href = "https://calendar.google.com/calendar/render?" + g.toString();
+  const o = new URLSearchParams({subject: title, startdt: oStart, enddt: oEnd, body: "Ti aspettiamo nella giungla!", location: where});
+  if (allDay) o.set("allday", "true");
+  $("ocal").href = "https://outlook.live.com/calendar/0/deeplink/compose?" + o.toString();
+
+  /* luogo */
+  if (CONFIG.place || CONFIG.address) {
+    const box = $("placeBox");
+    box.innerHTML = "";
+    const s = document.createElement("strong"); s.textContent = CONFIG.place || "Luogo"; box.appendChild(s);
+    if (CONFIG.address) { const a = document.createElement("span"); a.className = "sub"; a.textContent = CONFIG.address; box.appendChild(a); }
+    const b = document.createElement("div"); b.className = "btns";
+    const l = document.createElement("a"); l.className = "btn"; l.target = "_blank"; l.rel = "noopener";
+    l.href = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(where);
+    l.textContent = "Apri in Maps"; b.appendChild(l); box.appendChild(b);
+  }
+
+  /* countdown */
+  const endOfDay = new Date(Y, M, D + 1);
+  const tick = () => {
+    const now = new Date();
+    let ms = start - now;
+    if (ms <= 0) {
+      $("cdTitle").textContent = now < endOfDay ? "La festa è oggi!" : "Grazie a tutti per la festa!";
+      $("cd").classList.add("hide");
+      clearInterval(timer);
+      return;
+    }
+    const s = Math.floor(ms / 1000);
+    $("cdD").textContent = Math.floor(s / 86400);
+    $("cdH").textContent = pad(Math.floor(s % 86400 / 3600));
+    $("cdM").textContent = pad(Math.floor(s % 3600 / 60));
+    $("cdS").textContent = pad(s % 60);
+  };
+  const timer = setInterval(tick, 1000);
+  tick();
+
+  /* sentiero */
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const NS = "http://www.w3.org/2000/svg";
+  const walk = $("walk"), scene = $("scene"), trail = $("trail"), rowsG = $("rows"), stonesG = $("stones"), mist = $("mist"), walkui = $("walkui"), hero = $("hero");
+  const frac = x => x - Math.floor(x);
+  const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
+  const smooth = (a, b, x) => { const t = clamp((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
+  const depth = d => 1 / (9 - d * 8.4);
+  let seed = 7;
+  const rnd = () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
+  const BIG = ["#tPalm", "#tCanopy", "#tKapok", "#tBamboo", "#tPalm", "#tCanopy"], SMALL = ["#tBanana", "#tFern", "#tBush", "#tFern"];
+  const N = 14, rows = [];
+  for (let i = 0; i < N; i++) {
+    for (const side of [-1, 1]) {
+      const big = rnd() < 0.55;
+      const el = document.createElementNS(NS, "use");
+      el.setAttribute("href", big ? BIG[Math.floor(rnd() * BIG.length)] : SMALL[Math.floor(rnd() * SMALL.length)]);
+      rows.push({el, side, ph: (i + (side > 0 ? 0.5 : 0) + rnd() * 0.3) / N, off: big ? 175 + rnd() * 90 : 125 + rnd() * 35, k: big ? 0.8 + rnd() * 0.45 : 0.8 + rnd() * 0.4, flip: rnd() < 0.5 ? -1 : 1, d: 0});
+    }
+  }
+  const TN = 12, tufts = [];
+  for (let i = 0; i < TN; i++) for (const side of [-1, 1]) {
+    const el = document.createElementNS(NS, "use");
+    el.setAttribute("href", "#tGrass");
+    $("tufts").appendChild(el);
+    tufts.push({el, side, ph: (i + rnd()) / TN, off: 108 + rnd() * 18, k: 0.7 + rnd() * 0.6});
+  }
+  const SN = 14, stones = [];
+  for (let j = 0; j < SN; j++) {
+    const e = document.createElementNS(NS, "ellipse");
+    e.setAttribute("fill", j % 2 ? "#8a6439" : "#b08a55");
+    stonesG.appendChild(e);
+    stones.push({e, ox: ((j * 37) % 70) - 35});
+  }
+  const animals = [...document.querySelectorAll(".ani")].map(el => ({el, join: Number(el.dataset.join), from: Number(el.dataset.from)}));
+  const update = () => {
+    const total = walk.offsetHeight - innerHeight;
+    const p = total > 0 ? clamp(-walk.getBoundingClientRect().top / total, 0, 1) : 1;
+    for (const r of rows) {
+      r.d = frac(r.ph + p * 2.2);
+      const s = depth(r.d), sc = s * r.k;
+      r.el.setAttribute("transform", `translate(${200 + r.side * r.off * s} ${300 + 260 * s}) scale(${sc * r.flip} ${sc})`);
+      r.el.setAttribute("opacity", Math.min(1, r.d / 0.1));
+    }
+    rows.slice().sort((a, b) => a.d - b.d).forEach(r => rowsG.appendChild(r.el));
+    for (const t of tufts) {
+      const d = frac(t.ph + p * 2.2), s = depth(d);
+      t.el.setAttribute("transform", `translate(${200 + t.side * t.off * s} ${300 + 260 * s}) scale(${s * t.k * t.side} ${s * t.k})`);
+      t.el.setAttribute("opacity", Math.min(1, d / 0.12));
+    }
+    stones.forEach((st, j) => {
+      const d = frac(j / SN + p * 4), s = depth(d);
+      st.e.setAttribute("cx", 200 + st.ox * s); st.e.setAttribute("cy", 300 + 260 * s);
+      st.e.setAttribute("rx", 9 * s); st.e.setAttribute("ry", 3.2 * s);
+      st.e.setAttribute("opacity", Math.min(1, d / 0.15));
+    });
+    const sr = scene.getBoundingClientRect();
+    const m = trail.getScreenCTM();
+    let vx = sr.width / 2, vy = sr.height * 0.42;
+    if (m) { const pt = trail.createSVGPoint(); pt.x = 200; pt.y = 300; const q = pt.matrixTransform(m); vx = q.x - sr.left; vy = q.y - sr.top; }
+    mist.style.setProperty("--vy", (vy / sr.height * 100).toFixed(1) + "%");
+    const ex = smooth(0.8, 0.95, p);
+    animals.forEach((a, k) => {
+      const next = animals[k + 1] ? animals[k + 1].join : 0.8;
+      const inT = smooth(a.join, a.join + 0.06, p);
+      const cx = a.el.offsetLeft + a.el.offsetWidth / 2, cy = a.el.offsetTop + a.el.offsetHeight / 2;
+      const dx = (1 - inT) * a.from * sr.width * 0.6 + ex * (vx - cx);
+      const dy = ex * (vy - cy);
+      a.el.style.transform = `translate(${dx}px, ${dy}px) scale(${1 - 0.85 * ex})`;
+      a.el.style.opacity = inT * (1 - ex);
+      a.el.classList.toggle("say", p > a.join + 0.03 && p < Math.min(next, 0.8) - 0.01);
+    });
+    $("hazeR").setAttribute("opacity", smooth(0.68, 0.86, p));
+    mist.style.opacity = smooth(0.82, 0.97, p);
+    mist.classList.toggle("end", p > 0.9);
+    walkui.style.opacity = 1 - smooth(0.01, 0.05, p);
+    walkui.style.pointerEvents = p > 0.05 ? "none" : "";
+  };
+  let queued = false;
+  const onScroll = () => { if (!queued) { queued = true; requestAnimationFrame(() => { queued = false; update(); }); } };
+  addEventListener("scroll", onScroll, {passive: true});
+  addEventListener("resize", onScroll);
+  update();
+
+  let auto = 0;
+  const stopAuto = () => { cancelAnimationFrame(auto); auto = 0; };
+  ["wheel", "touchstart", "keydown"].forEach(ev => addEventListener(ev, stopAuto, {passive: true}));
+  const heroTop = () => hero.getBoundingClientRect().top + scrollY - 10;
+  $("walkBtn").addEventListener("click", () => {
+    const y0 = scrollY, y1 = heroTop(), dur = reduce ? 1 : 26000, t0 = performance.now();
+    const stepF = now => {
+      const t = clamp((now - t0) / dur, 0, 1), e = t;
+      scrollTo({top: y0 + (y1 - y0) * e, behavior: "instant"});
+      if (t < 1) auto = requestAnimationFrame(stepF); else auto = 0;
+    };
+    stopAuto();
+    setTimeout(() => { auto = requestAnimationFrame(stepF); }, 0);
+  });
+  $("skipBtn").addEventListener("click", () => { stopAuto(); scrollTo({top: heroTop(), behavior: "instant"}); });
+
+  /* RSVP */
+  const counts = {ad: 1, bi: 0};
+  const render = () => { $("ad").textContent = counts.ad; $("bi").textContent = counts.bi; };
+  document.querySelectorAll(".step button").forEach(b => b.addEventListener("click", () => {
+    const k = b.dataset.k;
+    counts[k] = Math.max(k === "ad" ? 1 : 0, Math.min(20, counts[k] + Number(b.dataset.d)));
+    render();
+  }));
+  const att = () => document.querySelector("input[name=att]:checked").value;
+  document.querySelectorAll("input[name=att]").forEach(r => r.addEventListener("change", () => {
+    $("counts").classList.toggle("hide", att() === "no");
+  }));
+  let message = "";
+  $("form").addEventListener("submit", e => {
+    e.preventDefault();
+    const name = $("name").value.trim();
+    if (!name) { $("err").textContent = "Scrivi il tuo nome, così sappiamo chi sei."; $("name").focus(); return; }
+    $("err").textContent = "";
+    const yes = att() === "si";
+    const note = $("note").value.trim();
+    const lines = ["Ciao! Rispondo all'invito per il primo compleanno di " + CONFIG.name + " (" + D + " " + mesi[M] + ").", "Nome: " + name];
+    if (yes) { lines.push("Ci saremo!", "Adulti: " + counts.ad, "Bambini: " + counts.bi); }
+    else lines.push("Purtroppo non riusciamo a venire, ma vi mandiamo un abbraccio.");
+    if (note) lines.push("Note: " + note);
+    message = lines.join("\n");
+    $("waLink").href = "https://wa.me/" + CONFIG.whatsapp.replace(/\D/g, "") + "?text=" + encodeURIComponent(message);
+    $("doneTxt").textContent = yes
+      ? "Grazie " + name + "! Premi il pulsante: si apre WhatsApp con il messaggio pronto, poi tocca Invia."
+      : "Grazie lo stesso, " + name + ". Premi il pulsante per mandarci il messaggio su WhatsApp.";
+    $("form").classList.add("hide");
+    $("done").classList.remove("hide");
+    try { localStorage.setItem("giacomo-rsvp", JSON.stringify({name, yes, counts, note})); } catch (err) {}
+  });
+  $("editBtn").addEventListener("click", () => { $("done").classList.add("hide"); $("form").classList.remove("hide"); });
+  $("copyBtn").addEventListener("click", async () => {
+    try { await navigator.clipboard.writeText(message); $("copyBtn").textContent = "Copiato"; }
+    catch (e) { $("copyBtn").textContent = "Copia non riuscita"; }
+    setTimeout(() => { $("copyBtn").textContent = "Copia il messaggio"; }, 2000);
+  });
+  try {
+    const saved = JSON.parse(localStorage.getItem("giacomo-rsvp") || "null");
+    if (saved && saved.name) {
+      $("name").value = saved.name;
+      if (saved.note) $("note").value = saved.note;
+      if (saved.counts) { counts.ad = saved.counts.ad || 1; counts.bi = saved.counts.bi || 0; render(); }
+      if (saved.yes === false) { document.querySelector("input[value=no]").checked = true; $("counts").classList.add("hide"); }
+    }
+  } catch (e) {}
+}
+</script>
+</body>
+</html>
