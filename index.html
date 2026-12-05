@@ -459,7 +459,7 @@ footer .big{font-size:28px;color:var(--ink);margin-bottom:4px}
 <section class="band" id="rsvp">
   <div class="wrap">
     <h2>Ci sarai?</h2>
-    <p class="sub">Rispondi entro il 20 dicembre: prepari il messaggio qui e lo invii su WhatsApp con un tocco.</p>
+    <p class="sub" id="rsvpLine">Rispondi entro il 1° gennaio: prepari il messaggio qui e lo invii su WhatsApp con un tocco.</p>
     <form id="form" novalidate>
       <label class="f">Nome e cognome (o famiglia)
         <input type="text" id="name" autocomplete="name" placeholder="Es. Famiglia Rossi">
@@ -497,18 +497,11 @@ footer .big{font-size:28px;color:var(--ink);margin-bottom:4px}
   <p class="big" style="font-size:22px;color:var(--sun)">Baby Giacomo</p>
 </footer>
 
+<script src="dati.js"></script>
 <script>
 {
-  /* Dati della festa: aggiornare qui luogo, orario e numero WhatsApp */
-  const CONFIG = {
-    name: "Giacomo",
-    date: [2027, 0, 10],          // anno, mese (0 = gennaio), giorno
-    time: "20:30",
-    endTime: null,                // es. "19:00"
-    place: "Vitale Pizza and Restaurant",
-    address: "Via Piraineto 35, Carini",
-    whatsapp: "393276699393"
-  };
+  /* Dati della festa: si modificano nel file dati.js */
+  const CONFIG = window.FESTA;
 
   const $ = id => document.getElementById(id);
   const pad = n => String(n).padStart(2, "0");
